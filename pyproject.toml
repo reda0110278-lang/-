@@ -1,0 +1,47 @@
+[project]
+name = "madinat_al_khair_v2"
+version = "2.0.0"
+description = "مدينة الخير V2 - تطبيق قصص وأنشطة تعليمية للأطفال (Android APK)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "flet==1.1.4",
+  "flet-audio==1.1.4",
+]
+
+[tool.flet]
+org = "com.madinatalkhair.v2"
+product = "مدينة الخير"
+project = "madinat_al_khair_v2"
+assets_dir = "src/assets"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android]
+rtl = true
+orientation = "portrait"
+
+[tool.flet.build.exclude]
+patterns = [
+  ".venv/**",
+  "tests/**",
+  "docs/**",
+  "__pycache__/**",
+  "*.py[cod]",
+  "*.bak",
+  "*.tmp",
+  "*.log",
+  "*.ps1",
+  "fix_*.py",
+  "wire_*.py",
+  "probe_*.py",
+  "apply_*.py",
+  "update_pyproject_v2.py",
+  "build/**",
+  "dist/**",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

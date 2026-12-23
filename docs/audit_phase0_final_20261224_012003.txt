@@ -1,0 +1,18 @@
+PHASE 0 FINAL AUDIT (20261224_012003)
+V2_FILES=378 | TOTAL_MB=32.34
+PY=0 | JSON=2 | EMPTY=1 | DUPS=0
+WEBP=60 (5.71 MB) [OK=60 BAD=0]
+PNG=0 (0 MB)
+AUDIO=311 (26.56 MB)
+TOP_FILES:
+  0.35MB  \src\assets\audio\story_007.mp3
+  0.35MB  \src\assets\audio\story_032.mp3
+  0.34MB  \src\assets\audio\story_028.mp3
+  0.34MB  \src\assets\audio\story_003.mp3
+  0.33MB  \src\assets\audio\story_005.mp3
+  0.33MB  \src\assets\audio\story_015.mp3
+  0.32MB  \src\assets\audio\story_002.mp3
+  0.32MB  \src\assets\audio\story_004.mp3
+STORY_JSONS:
+  C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير_V2\src\content\stories.json
+OLD_TOP_DIRS: .venv, BACKUP_BEFORE_BACK_BUTTON_20261224_004924, RECOVERY_BEFORE_RESTORE_20261224_005924, src, src_backup, tests, _backups

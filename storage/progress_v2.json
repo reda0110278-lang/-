@@ -1,0 +1,19 @@
+{
+  "stars": 9,
+  "points": 90,
+  "level": 1,
+  "badges": [],
+  "unlocked_regions": [
+    "بيت النظافة",
+    "حديقة الأخلاق"
+  ],
+  "completed_activities": [
+    "act_1"
+  ],
+  "read_stories": [
+    "story_001",
+    "story_002",
+    "story_021"
+  ],
+  "story_progress": {}
+}

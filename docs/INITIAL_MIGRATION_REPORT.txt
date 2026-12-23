@@ -1,0 +1,15 @@
+﻿MADINAT ALKHEIR V2
+Initial project preparation
+Old project preserved without modification.
+No old Python application modules copied into the new active source.
+No virtual environment copied.
+No backup folders copied.
+
+Copied source locations:
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\src\content\handwash.json
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\src\content\stories.json
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\src\assets\audio
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\src\assets\fonts
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\src\assets\images
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\pyproject.toml
+C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\README.md

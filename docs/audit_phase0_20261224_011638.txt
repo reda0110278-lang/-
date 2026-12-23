@@ -1,0 +1,13 @@
+MADINAT ALKHEIR V2 - PHASE 0 READ-ONLY AUDIT
+Timestamp: 20261224_011638
+==========================================
+OLD_PROJECT: Exists=True | Files=5796 | SizeMB=277.51 | Path=C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير
+V2_PROJECT: Exists=True | Files=377 | SizeMB=32.34 | Path=C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير_V2
+ORIG_REPO: Exists=True | Files=30200 | SizeMB=4153.23 | Path=C:\madinat_alkheir\madinat_alkheir
+PNG_BACKUP: Exists=True | Files=61 | SizeMB=61.8 | Path=C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\MADINAT_PNG_BACKUP_20261224_001952
+RECOVERY_DIRS: C:\Users\trend laptop\Desktop\مدينة_الخير_اختبار_التشغيل\مدينة_الخير\RECOVERY_BEFORE_RESTORE_20261224_005924
+OLD_KEEP [BACKUP_BEFORE_BACK_BUTTON_20261224_004924]: True
+OLD_KEEP [src_backup]: True
+OLD_KEEP [code.zip]: True
+OLD_KEEP [.flet\storage\data\progress.json]: True
+--- PYTHON & FLET ---
