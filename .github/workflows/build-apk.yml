@@ -26,10 +26,14 @@ jobs:
         run: pytest -v
 
       - name: Inspect flet build apk help
-        run: flet build apk --help || true
+        run: |
+          flet --version || true
+          flet build apk --help || true
+          sed -n '1,60p' pyproject.toml || true
 
       - name: Build Android APK
-        run: flet build apk -v
+        run: |
+          flet build apk -v || flet build apk src -v
 
       - name: Inspect build artifacts
         run: |
