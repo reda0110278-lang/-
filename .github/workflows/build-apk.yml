@@ -25,11 +25,22 @@ jobs:
       - name: Run unit tests
         run: pytest -v
 
+      - name: Inspect flet build apk help
+        run: flet build apk --help || true
+
       - name: Build Android APK
-        run: flet build apk --project madinat_al_khair_v2 --product "Madinat Al-Khair V2"
+        run: flet build apk -v
+
+      - name: Inspect build artifacts
+        run: |
+          ls -la
+          find . -maxdepth 5 -iname "*.apk" -ls || true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: madinat-al-khair-v2-apk
-          path: build/apk/*.apk
+          path: |
+            build/apk/*.apk
+            **/*.apk
+          if-no-files-found: error
