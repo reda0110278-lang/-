@@ -1,4 +1,6 @@
 from pathlib import Path
+import asyncio
+import inspect
 import subprocess
 from typing import Any
 import flet as ft
@@ -115,6 +117,98 @@ class AudioManager:
             self.is_playing = False
             self.last_error = str(exc)
             return False, f"تعذر تشغيل الصوت: {exc}"
+
+    async def _call_player(self, method_name: str) -> None:
+        fn = getattr(self._player, method_name, None)
+        if callable(fn):
+            result = fn()
+            if inspect.isawaitable(result):
+                await result
+
+    async def play_clip(self, relative_or_name: Any) -> bool:
+        """تشغيل صوت السؤال أو الاختيار دون المساس بتشغيل القصة."""
+        try:
+            resolved = self.resolve(relative_or_name)
+            if not resolved:
+                return False
+            self._clip_request = getattr(self, "_clip_request", 0) + 1
+            request = self._clip_request
+
+            if self._player is None or self.backend != "flet_audio.service":
+                ok, _ = self.play(resolved)
+                return ok
+
+            self._stop_windows_mp3()
+            if self._player.src:
+                try:
+                    await self._call_player("pause")
+                except Exception as exc:
+                    self.last_error = f"{type(exc).__name__}: {exc}"
+            if request != self._clip_request:
+                return False  # ضغطة أحدث حلّت محل هذه
+
+            source = str(resolved)
+            replay = self._player.src == source
+            self._player.src = source
+            self._player.autoplay = True
+            self._player.update()
+            if replay:
+                await self._call_player("play")
+            self.current_track = resolved
+            self.is_playing = True
+            return True
+        except Exception as exc:
+            self.last_error = f"{type(exc).__name__}: {exc}"
+            print(f"clip audio error: {self.last_error}")
+            return False
+
+    async def play_story(self, relative_or_name: Any) -> tuple[bool, str]:
+        self._clip_request = getattr(self, "_clip_request", 0) + 1
+        resolved = self.resolve(relative_or_name)
+        replay = bool(resolved and self._player is not None and self._player.src == str(resolved))
+        ok, msg = self.play(relative_or_name)
+        if ok and replay and self.backend == "flet_audio.service":
+            try:
+                await self._call_player("play")
+            except Exception as exc:
+                self.last_error = f"{type(exc).__name__}: {exc}"
+                print(f"story audio error: {self.last_error}")
+        return ok, msg
+
+    async def stop_async(self) -> None:
+        self._clip_request = getattr(self, "_clip_request", 0) + 1
+        self.is_playing = False
+        self._stop_windows_mp3()
+        if self._player is not None and self._player.src:
+            try:
+                await self._call_player("pause")
+            except Exception as exc:
+                self.last_error = f"{type(exc).__name__}: {exc}"
+                print(f"stop audio error: {self.last_error}")
+
+    def _on_audio_state(self, e: Any) -> None:
+        if str(getattr(e.state, "value", e.state)).lower().endswith("completed"):
+            self._clip_done = True
+
+    async def play_then(self, first: Any, second: Any) -> None:
+        """يشغّل المقطع الأول، ثم الثاني بعد انتهائه ما لم تحدث ضغطة أحدث."""
+        start = getattr(self, "_clip_request", 0)
+        expected = start + 1 if self.resolve(first) else start
+        service = self._player is not None and self.backend == "flet_audio.service"
+        if service:
+            self._player.on_state_change = self._on_audio_state
+        self._clip_done = False
+        played = await self.play_clip(first)
+        if getattr(self, "_clip_request", 0) != expected:
+            return
+        if played:
+            # مسار Windows البديل لا يبلّغ بانتهاء المقطع، فننتظر 3 ثوانٍ
+            for _ in range(150 if service else 30):
+                if self._clip_done or self._clip_request != expected:
+                    break
+                await asyncio.sleep(0.1)
+        if getattr(self, "_clip_request", 0) == expected:
+            await self.play_clip(second)
 
     def stop(self) -> None:
         self.is_playing = False

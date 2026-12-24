@@ -178,18 +178,18 @@ def build_view(
         backend_lbl = getattr(state.audio, "backend", "unavailable")
         audio_status = ft.Text(f"الصوت: {audio_path.name if audio_path else 'غير متاح'} | المشغّل: {backend_lbl}", size=12, color="#0369A1", weight=ft.FontWeight.BOLD)
 
-        def on_play_audio(_) -> None:
+        async def on_play_audio(_) -> None:
             if not state.audio:
                 return
-            ok, msg = state.audio.play(audio_path)
+            ok, msg = await state.audio.play_story(audio_path)
             audio_status.value = msg
             audio_status.color = "#065F46" if ok else "#991B1B"
             audio_status.update()
 
-        def on_stop_audio(_) -> None:
+        async def on_stop_audio(_) -> None:
             if not state.audio:
                 return
-            state.audio.stop()
+            await state.audio.stop_async()
             audio_status.value = "تم إيقاف الصوت"
             audio_status.color = "#475569"
             audio_status.update()
@@ -209,8 +209,33 @@ def build_view(
                 txt.value = "محاولة جميلة! اقرأ القصة مرة أخرى واختر الإجابة الأنسب."
             feedback.update()
 
+        question_audio = story.get("resolved_question_audio_path")
+        choices_audio = story.get("resolved_choices_audio_paths") or []
+
+        async def on_question_click(_) -> None:
+            if state.audio:
+                await state.audio.play_clip(question_audio)
+
+        def make_choice_handler(idx: int):
+            async def on_choice_click(_) -> None:
+                answer(idx)
+                correct = idx == story.get("correct_index", 0)
+                for number, button in enumerate(choices):
+                    fill, edge = "#F8FAFC", "#CBD5E1"
+                    if number == idx:
+                        fill, edge = ("#BBF7D0", "#16A34A") if correct else ("#FECACA", "#DC2626")
+                    button.bgcolor = fill
+                    button.border = border_all(1.5 if number != idx else 3, edge)
+                    button.update()
+                if state.audio:
+                    choice_audio = choices_audio[idx] if idx < len(choices_audio) else None
+                    result_name = "أحسنت.mp3" if correct else "حاول مرة أخرى.mp3"
+                    await state.audio.play_then(choice_audio, state.audio.audio_dir / result_name)
+
+            return on_choice_click
+
         choices = [
-            _pill_btn(c, "#F8FAFC", "#0F172A", lambda _, i=idx: answer(i))
+            _pill_btn(c, "#F8FAFC", "#0F172A", make_choice_handler(idx))
             for idx, c in enumerate(story.get("choices", []))
         ]
         hero = ft.Container(
@@ -245,7 +270,10 @@ def build_view(
             content=ft.Column(
                 [
                     ft.Text("سؤال الفهم", size=17, weight=ft.FontWeight.BOLD, color="#0F172A"),
-                    ft.Text(story.get("question", ""), size=15, color="#334155"),
+                    ft.Container(
+                        content=ft.Text(story.get("question", ""), size=15, color="#334155"),
+                        on_click=on_question_click,
+                    ),
                     ft.Column(choices, spacing=8),
                     feedback,
                 ],

@@ -1,6 +1,8 @@
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from core.paths import APP_DIR, ASSETS_DIR
 from core.storage import ProgressStorage
 from core.audio_manager import AudioManager
 from core.navigation import NavigationController
@@ -15,9 +17,11 @@ class AppState:
 
     def __post_init__(self) -> None:
         if self.storage is None:
-            self.storage = ProgressStorage(self.root_dir / "storage" / "progress_v2.json")
+            data_dir = os.getenv("FLET_APP_STORAGE_DATA")
+            folder = Path(data_dir) if data_dir else self.root_dir / "storage"
+            self.storage = ProgressStorage(folder / "progress_v2.json")
         if self.audio is None:
-            self.audio = AudioManager(self.root_dir / "src" / "assets" / "audio")
+            self.audio = AudioManager(ASSETS_DIR / "audio")
         if not self.data:
             self.data = self.storage.load()
 

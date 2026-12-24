@@ -4,12 +4,14 @@ from core.app_state import AppState
 from core.audio_manager import AudioManager
 from core.content_loader import load_stories
 
+from core.paths import APP_DIR, ASSETS_DIR
+
 def main(page: ft.Page) -> None:
     page.title = "مدينة الخير"
     page.rtl = True
     root_dir = Path(__file__).resolve().parents[1]
     state = AppState(root_dir=root_dir)
-    state.audio = AudioManager(root_dir / "src" / "assets" / "audio", page=page)
+    state.audio = AudioManager(ASSETS_DIR / "audio", page=page)
     stories = load_stories(root_dir)
 
     from screens.views import build_view

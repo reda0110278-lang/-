@@ -1,6 +1,8 @@
 from pathlib import Path
 from typing import Any
 
+from core.paths import APP_DIR, ASSETS_DIR
+
 def extract_media_name(value: Any) -> str | None:
     if value is None:
         return None
@@ -25,7 +27,7 @@ def _find_by_name(base_dir: Path, filename: str) -> Path | None:
     return None
 
 def resolve_image_path(root_dir: Path, story: dict[str, Any]) -> str:
-    assets_root = root_dir / "src" / "assets"
+    assets_root = ASSETS_DIR
     images_root = assets_root / "images"
     name = extract_media_name(story.get("image"))
     candidates: list[str] = []
@@ -46,27 +48,28 @@ def resolve_image_path(root_dir: Path, story: dict[str, Any]) -> str:
     fallback = _find_by_name(images_root, "story_001.webp")
     return str(fallback) if fallback else ""
 
-def resolve_audio_file(root_dir: Path, story: dict[str, Any]) -> Path | None:
-    audio_root = root_dir / "src" / "assets" / "audio"
-    if not audio_root.exists():
+
+def resolve_story_audio(root_dir, story, key="story", choice_index=None):
+    audio_root = ASSETS_DIR / "audio"
+    audio = story.get("audio")
+    value = audio.get(key) if isinstance(audio, dict) else (audio if key == "story" else None)
+    if key == "choices":
+        if not isinstance(value, list) or choice_index is None or choice_index >= len(value):
+            return None
+        value = value[choice_index]
+    name = extract_media_name(value)
+    if not name or not audio_root.exists():
         return None
-    name = extract_media_name(story.get("audio"))
-    candidates: list[str] = []
-    if name:
-        candidates.append(name)
-        candidates.append(f"{Path(name).stem}.mp3")
-    sid = story.get("number") or story.get("id")
-    if sid is not None:
-        try:
-            n = int(sid)
-            candidates.append(f"story_{n:03d}.mp3")
-        except Exception:
-            pass
-    for cand in candidates:
-        found = _find_by_name(audio_root, cand)
+    for candidate in (name, f"{Path(name).stem}.mp3"):
+        found = _find_by_name(audio_root, Path(candidate).name)
         if found:
             return found
     return None
 
-def resolve_audio_name(story: dict[str, Any]) -> str | None:
-    return extract_media_name(story.get("audio"))
+def resolve_audio_file(root_dir, story):
+    return resolve_story_audio(root_dir, story, "story")
+
+def resolve_audio_name(story):
+    audio = story.get("audio")
+    return extract_media_name(audio.get("story")) if isinstance(audio, dict) else extract_media_name(audio)
+
