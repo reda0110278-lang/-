@@ -1,0 +1,35 @@
+﻿name: Build Android APK - Madinat Al-Khair V2
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flet==1.1.4 flet-audio==1.1.4 pytest
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Build Android APK
+        run: flet build apk --project madinat_al_khair_v2 --product "Madinat Al-Khair V2" --assets-dir src/assets
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: madinat-al-khair-v2-apk
+          path: build/apk/*.apk
