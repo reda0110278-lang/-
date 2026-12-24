@@ -1,9 +1,9 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from src.core.storage import ProgressStorage
-from src.core.audio_manager import AudioManager
-from src.core.navigation import NavigationController
+from core.storage import ProgressStorage
+from core.audio_manager import AudioManager
+from core.navigation import NavigationController
 
 @dataclass
 class AppState:
@@ -44,7 +44,7 @@ class AppState:
         unlocked = list(self.data.get("unlocked_regions", ["بيت النظافة"]))
         if region not in unlocked:
             unlocked.append(region)
-        from src.core.constants import REGIONS
+        from core.constants import REGIONS
         idx = REGIONS.index(region) if region in REGIONS else -1
         if idx >= 0 and idx + 1 < len(REGIONS) and REGIONS[idx + 1] not in unlocked:
             unlocked.append(REGIONS[idx + 1])

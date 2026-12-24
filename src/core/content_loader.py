@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from typing import Any
-from src.core.media_helper import resolve_audio_file, resolve_audio_name, resolve_image_path
+from core.media_helper import resolve_audio_file, resolve_audio_name, resolve_image_path
 
 def load_stories(root_dir: Path) -> list[dict[str, Any]]:
     path = root_dir / "src" / "content" / "stories.json"

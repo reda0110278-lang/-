@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess
 from typing import Any
 import flet as ft
-from src.core.media_helper import extract_media_name
+from core.media_helper import extract_media_name
 
 try:
     import flet_audio as fa  # type: ignore

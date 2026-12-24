@@ -1,10 +1,10 @@
 RTL_ENABLED = True  # TextDirection.RTL
 from typing import Any, Callable
 import flet as ft
-from src.components.back_button import build_back_button
-from src.core.flet_compat import align_val, border_all, make_button, margin_only, pad_sym, radius_all
-from src.core.app_state import AppState
-from src.core.constants import APP_TITLE, MAIN_CHARACTERS, REGIONS, SECONDARY_CHARACTERS
+from components.back_button import build_back_button
+from core.flet_compat import align_val, border_all, make_button, margin_only, pad_sym, radius_all
+from core.app_state import AppState
+from core.constants import APP_TITLE, MAIN_CHARACTERS, REGIONS, SECONDARY_CHARACTERS
 
 REGION_META = {
     "بيت النظافة": ("#0EA5E9", "#E0F2FE", "العناية بالصحة والنظافة اليومية"),

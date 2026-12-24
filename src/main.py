@@ -1,8 +1,8 @@
 from pathlib import Path
 import flet as ft
-from src.core.app_state import AppState
-from src.core.audio_manager import AudioManager
-from src.core.content_loader import load_stories
+from core.app_state import AppState
+from core.audio_manager import AudioManager
+from core.content_loader import load_stories
 
 def main(page: ft.Page) -> None:
     page.title = "مدينة الخير"
@@ -12,7 +12,7 @@ def main(page: ft.Page) -> None:
     state.audio = AudioManager(root_dir / "src" / "assets" / "audio", page=page)
     stories = load_stories(root_dir)
 
-    from src.screens.views import build_view
+    from screens.views import build_view
 
     def render() -> None:
         page.views.clear()
