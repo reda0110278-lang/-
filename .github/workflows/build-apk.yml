@@ -1,4 +1,4 @@
-﻿name: Build Android APK - Madinat Al-Khair V2
+name: Build Android APK - Madinat Al-Khair V2
 
 on:
   push:
